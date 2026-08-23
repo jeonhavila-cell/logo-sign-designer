@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Logo & Signature Designer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #222;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            font-size: 16px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #preview {
+            margin: 40px auto;
+            width: 400px;
+            height: 200px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px #bbb;
+        }
+
+        #design {
+            font-size: 45px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>✨ Logo & Signature Designer</h1>
+
+    <p>Enter your name:</p>
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+    >
+
+    <br>
+
+    <button onclick="generateLogo()">Generate Logo</button>
+    <button onclick="generateSignature()">Generate Signature</button>
+    <lable for="logoColor">Choose color:</lable>
+    <input type="color" id="logoColor" value="#222222">
+    <div id="preview">
+        <div id="design">Your Design</div>
+    </div>
+
+    <script>
+
+        function generateLogo() {
+
+            let name = document.getElementById("name").value;
+           let color = document.getElementById("logoColor").value;
+           let design = document.getElementById("design");
+
+            if (name === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            document.getElementById("design").innerText = name;
+
+            document.getElementById("design").style.fontFamily =
+                "Arial";
+
+            document.getElementById("design").style.fontWeight =
+                "bold";
+
+        }
+
+
+        function generateSignature() {
+
+            let name = document.getElementById("name").value;
+
+            if (name === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            document.getElementById("design").innerText = name;
+
+            document.getElementById("design").style.fontFamily =
+                "cursive";
+
+            document.getElementById("design").style.fontStyle =
+                "italic";
+
+        }
+
+    </script>
+    <script>
+
+function generateLogo() {
+
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    let design = document.getElementById("design");
+
+    // Get the first letter
+    let initial = name.charAt(0).toUpperCase();
+
+    // Different logo styles
+    let styles = [
+        "circle",
+        "square",
+        "modern",
+        "initial",
+        "minimal"
+    ];
+
+    // Pick a random style
+    let style = styles[Math.floor(Math.random() * styles.length)];
+
+    // Reset styles
+    design.style.fontFamily = "Arial";
+    design.style.fontStyle = "normal";
+    design.style.fontWeight = "bold";
+    design.style.fontSize = "45px";
+    design.style.padding = "20px";
+    design.style.border = "none";
+    design.style.borderRadius = "0";
+    design.style.letterSpacing = "2px";
+
+    if (style === "circle") {
+
+        design.innerText = initial;
+        design.style.width = "90px";
+        design.style.height = "90px";
+        design.style.border = "5px solid #222";
+        design.style.borderRadius = "50%";
+        design.style.display = "flex";
+        design.style.alignItems = "center";
+        design.style.justifyContent = "center";
+
+    }
+
+    else if (style === "square") {
+
+        design.innerText = initial;
+        design.style.width = "90px";
+        design.style.height = "90px";
+        design.style.border = "5px solid #222";
+        design.style.display = "flex";
+        design.style.alignItems = "center";
+        design.style.justifyContent = "center";
+        
+
+    }
+
+    else if (style === "modern") {
+
+        design.innerText = name.toUpperCase();
+        design.style.fontSize = "32px";
+        design.style.letterSpacing = "6px";
+
+    }
+     
+
+    else if (style === "initial") {
+
+        design.innerText = initial + "  " + name;
+        design.style.fontSize = "35px";
+
+    }
+
+
+    else {
+
+        design.innerText = name;
+        design.style.fontSize = "40px";
+        design.style.letterSpacing = "3px";
+
+    }
+      let color = document.getElementById("logoColor").value;
+        design.style.color = color;
+
+}
+
+
+function generateSignature() {
+
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+     alert("Please enter your name!");
+     return;
+    }
+    let design = document.getElementById("design");
+
+    design.innerText = name;
+
+    design.style.fontFamily = "cursive";
+    design.style.fontStyle = "italic";
+    design.style.fontWeight = "normal";
+    design.style.fontSize = "40px";
+    design.style.letterSpacing = "2px";
+
+    let color = document.getElementById("logoColor").value;
+    design.style.color = color;
+}
+
+</script>
+
+</body>
+</html>    
